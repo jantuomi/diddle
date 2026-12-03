@@ -15,6 +15,7 @@ from flask import Flask, make_response, redirect, render_template, request
 from flask_compress import Compress
 from jinja2.exceptions import TemplateNotFound
 from user_agents import parse as parse_user_agent
+from werkzeug.exceptions import HTTPException
 
 _ = load_dotenv()
 
@@ -110,7 +111,9 @@ def not_found(_e: BaseException | None = None):
 
 
 @app.errorhandler(Exception)
-def error_handler(e: BaseException):
+def error_handler(e: Exception):
+    if isinstance(e, HTTPException):
+        return e
     traceback.print_exception(e, file=sys.stderr)
     return error_page("Internal server error", 500)
 
