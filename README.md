@@ -73,3 +73,8 @@ Run Flask in dev mode:
 By defining a privacy and terms address in `POLICY_URL`, a link to it is rendered in the front page footer. You may set the value to `/policy` and create a `templates/policy.html.j2` file to serve a policy page as part of the app. The repository contains a sample policy template in `templates/policy_sample.html.j2` that uses the environment variables `POLICY_INSTANCE_DOMAIN` and `POLICY_CONTACT_EMAIL`. You may copy that sample to `templates/policy.html.j2` and make necessary changes to reflect the reality of your hosted environment.
 
 The developers of `diddle` take no responsibility about the content and legality of any policy you display to your users, whether it's based on the sample policy or not.
+
+## Release conventions
+
+Release tags use `YYYY.MM.DD.R`: start at `.0` each day and increment the single digit for new source releases. FreeBSD appends `_PORTREVISION` only when nonzero.
+
